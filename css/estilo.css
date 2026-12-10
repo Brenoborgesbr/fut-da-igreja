@@ -23,7 +23,9 @@ button:disabled{opacity:.45;cursor:default}
 
 /* Cabeçalho */
 .topo{max-width:680px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16px 0;text-align:center}
-.topo h1{font-size:clamp(28px,7.5vw,40px)}
+.topo{position:relative}
+.topo h1{font-size:clamp(20px,6.2vw,40px);padding:0 58px;white-space:nowrap}
+.logo{position:absolute;top:max(8px,env(safe-area-inset-top));right:10px;width:50px;height:50px;object-fit:contain}
 .abas{display:inline-flex;gap:4px;margin-top:10px;padding:4px;background:#e6eaf2;border-radius:14px}
 .abas a{color:var(--mut);text-decoration:none;font-weight:600;min-height:40px;display:flex;align-items:center;padding:0 16px;border-radius:10px}
 .abas a[aria-current=page]{background:var(--card);color:var(--ink);box-shadow:var(--sombra)}
@@ -183,5 +185,5 @@ body:not([data-modo=admin]) .so-admin{display:none!important}
 body[data-modo=admin] .nao-admin{display:none}
 
 /* Telas muito estreitas */
-@media(max-width:380px){.controles button{font-size:16px;padding:0 6px;gap:5px}.controles button svg{width:16px;height:16px}.topo h1{font-size:28px}.abas a{padding:0 12px}.times{gap:8px}.team h2{font-size:21px;padding:9px 10px}.team ol{padding:4px 6px}.team li{font-size:15px;gap:6px}.shirt{width:22px;height:22px;line-height:22px;font-size:13px}.win,.fill{margin:0 6px 6px}.add button{padding:0 14px}.confirmar{padding:0 10px;font-size:15px}}
+@media(max-width:380px){.controles button{font-size:16px;padding:0 6px;gap:5px}.controles button svg{width:16px;height:16px}.topo h1{font-size:19px;padding:0 48px}.logo{width:42px;height:42px;right:6px}.abas a{padding:0 12px}.times{gap:8px}.team h2{font-size:21px;padding:9px 10px}.team ol{padding:4px 6px}.team li{font-size:15px;gap:6px}.shirt{width:22px;height:22px;line-height:22px;font-size:13px}.win,.fill{margin:0 6px 6px}.add button{padding:0 14px}.confirmar{padding:0 10px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){.relogio.fim .tempo{animation:none}.toast,.barra i{transition:none}}
