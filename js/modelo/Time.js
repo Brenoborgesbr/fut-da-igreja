@@ -1,9 +1,8 @@
-// Um time em campo: número, atletas, gols do jogo atual e vitórias seguidas.
+// Um time em campo: número, atletas e vitórias seguidas.
 class Time {
-  constructor(numero, jogadores = [], gols = 0, sequencia = 0) {
+  constructor(numero, jogadores = [], sequencia = 0) {
     this.numero = numero;
     this.jogadores = jogadores;
-    this.gols = gols;
     this.sequencia = sequencia;
   }
 
@@ -13,14 +12,6 @@ class Time {
 
   vagas(tamanhoMaximo) {
     return Math.max(0, tamanhoMaximo - this.tamanho);
-  }
-
-  marcarGol(delta) {
-    this.gols = Math.max(0, this.gols + delta);
-  }
-
-  zerarPlacar() {
-    this.gols = 0;
   }
 
   registrarVitoria() {
@@ -45,10 +36,10 @@ class Time {
   }
 
   toJSON() {
-    return { n: this.numero, players: this.jogadores, goals: this.gols, streak: this.sequencia };
+    return { n: this.numero, players: this.jogadores, streak: this.sequencia };
   }
 
   static deJSON(d) {
-    return new Time(d.n, (d.players || []).map(Jogador.deJSON), d.goals || 0, d.streak || 0);
+    return new Time(d.n, (d.players || []).map(Jogador.deJSON), d.streak || 0);
   }
 }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pelada do Segue-me</title>
-<meta name="claude:search" content="Gerenciador de pelada de futebol, feito em classes JavaScript, por ordem de chegada. Adicione nomes a qualquer momento, forme times de cinco automaticamente, marque placar e cronômetro, registre quem venceu, resolva empates no par ou ímpar e veja a fila dos próximos times. Visual de campo de futebol verde com placar e lista de times, parecido com um app de rachão ou fila de futebol society.">
+<meta name="claude:search" content="Gerenciador de pelada de futebol, feito em classes JavaScript, por ordem de chegada. Adicione nomes a qualquer momento, forme times de cinco automaticamente, use o cronômetro, registre vitória ou empate, resolva empates no par ou ímpar e veja a fila dos próximos times. Uma página de pagamentos divide o valor do campo por hora entre todos e confirma quem pagou. Visual de campo de futebol verde com lista de times, parecido com um app de rachão ou fila de futebol society.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/estilo.css">
@@ -13,11 +13,23 @@
 <section class="pitch">
   <div class="top">
     <h1>Pelada do Segue-me</h1>
-    <button id="undo" type="button" aria-label="Desfazer última ação">Desfazer</button>
+    <nav class="abas" aria-label="Páginas">
+      <a href="#jogo" data-aba="jogo">Jogo</a>
+      <a href="#pagamentos" data-aba="pagamentos">Pagamentos</a>
+    </nav>
   </div>
-  <div class="board" id="board"></div>
+  <div class="board" id="board" data-pagina="jogo"></div>
+  <div class="resumo" id="resumo" data-pagina="pagamentos" hidden></div>
 </section>
-<main>
+<main class="pag" data-pagina="pagamentos" hidden>
+  <section>
+    <h2 class="sec">Todos da pelada <small id="pcount"></small></h2>
+    <ol class="pagantes" id="pagantes"></ol>
+    <p class="hint-pag">Quem chega na página Jogo entra aqui. Quem vai embora continua na lista para pagar.</p>
+    <div class="row"><button type="button" id="copy-pag">Copiar cobrança para o grupo</button></div>
+  </section>
+</main>
+<main data-pagina="jogo">
   <form class="add" id="addf">
     <input id="addn" autocomplete="off" placeholder="Nome de quem chegou" aria-label="Nome do jogador">
     <button type="submit">Chegou</button>
@@ -66,13 +78,14 @@
 <!-- Scripts comuns (sem módulos) para o app abrir direto do arquivo, sem servidor. A ordem importa: cada arquivo usa as classes dos anteriores. -->
 <script src="js/servicos/texto.js" defer></script>
 <script src="js/servicos/Armazenamento.js" defer></script>
-<script src="js/servicos/Historico.js" defer></script>
 <script src="js/modelo/Jogador.js" defer></script>
 <script src="js/modelo/Time.js" defer></script>
 <script src="js/modelo/FilaDeEspera.js" defer></script>
 <script src="js/modelo/Cronometro.js" defer></script>
 <script src="js/modelo/Regras.js" defer></script>
 <script src="js/modelo/Partida.js" defer></script>
+<script src="js/modelo/Participante.js" defer></script>
+<script src="js/modelo/Rateio.js" defer></script>
 <script src="js/modelo/Pelada.js" defer></script>
 <script src="js/interface/Aviso.js" defer></script>
 <script src="js/interface/PlacarView.js" defer></script>
@@ -81,6 +94,8 @@
 <script src="js/interface/MenuJogador.js" defer></script>
 <script src="js/interface/AjustesView.js" defer></script>
 <script src="js/interface/ParOuImparView.js" defer></script>
+<script src="js/interface/PagamentosView.js" defer></script>
+<script src="js/interface/Navegacao.js" defer></script>
 <script src="js/App.js" defer></script>
 <script src="js/main.js" defer></script>
 </body>

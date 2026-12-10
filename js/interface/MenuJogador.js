@@ -25,7 +25,9 @@ class MenuJogador {
       ? `<button type="button" data-m="subir" ${local.posicao ? '' : 'disabled'}>Subir</button>
          <button type="button" data-m="descer" ${local.ultimo ? 'disabled' : ''}>Descer</button>` : '';
     this.acoes.innerHTML = `${mover}<button type="button" data-m="renomear">Renomear</button>
-      <button type="button" data-m="remover" class="danger">Foi embora</button>`;
+      <button type="button" data-m="remover" class="danger">Foi embora</button>
+      <button type="button" data-m="apagar" class="danger">Apagar nome</button>`;
+    this.info.textContent += '. "Foi embora" mantém o nome nos pagamentos; "Apagar nome" é para nome errado.';
     this.dlg.showModal();
   }
 

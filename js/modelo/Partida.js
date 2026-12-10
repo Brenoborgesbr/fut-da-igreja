@@ -3,11 +3,9 @@
 class Partida {
   static EMPATE = 'draw';
 
-  constructor(timeA, timeB, golsA, golsB, resultado, quando = Date.now(), parOuImpar = null) {
+  constructor(timeA, timeB, resultado, quando = Date.now(), parOuImpar = null) {
     this.timeA = timeA;
     this.timeB = timeB;
-    this.golsA = golsA;
-    this.golsB = golsB;
     this.resultado = resultado;
     this.quando = quando;
     this.parOuImpar = parOuImpar;
@@ -27,10 +25,10 @@ class Partida {
   }
 
   toJSON() {
-    return { a: this.timeA, b: this.timeB, ga: this.golsA, gb: this.golsB, r: this.resultado, t: this.quando, pi: this.parOuImpar };
+    return { a: this.timeA, b: this.timeB, r: this.resultado, t: this.quando, pi: this.parOuImpar };
   }
 
   static deJSON(d) {
-    return new Partida(d.a, d.b, d.ga, d.gb, d.r, d.t, d.pi ?? null);
+    return new Partida(d.a, d.b, d.r, d.t, d.pi ?? null);
   }
 }

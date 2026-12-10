@@ -1,4 +1,4 @@
-// Desenha o campo: os dois times, placar, cronômetro e botões de resultado.
+// Desenha o campo: os dois times, cronômetro e botões de vitória e empate.
 class PlacarView {
   static CORES = ['var(--a)', 'var(--b)'];
 
@@ -43,11 +43,6 @@ class PlacarView {
     const completar = t.vagas(max) && !pelada.fila.vazia
       ? `<button type="button" class="fill" data-acao="completar" data-valor="${i}">Completar com a fila</button>` : '';
     return `<div class="team" style="--c:${PlacarView.CORES[i]}"><h2>Time ${t.numero}<small>${status}</small></h2>
-      <div class="score">
-        <button type="button" data-acao="gol" data-valor="${i}" data-delta="-1" aria-label="Tirar gol do Time ${t.numero}">−</button>
-        <span class="big">${t.gols}</span>
-        <button type="button" data-acao="gol" data-valor="${i}" data-delta="1" aria-label="Gol do Time ${t.numero}">+</button>
-      </div>
       <ol>${linhas}${vagas}</ol>${completar}
       <button type="button" class="win" data-acao="resultado" data-valor="${i}">Time ${t.numero} venceu</button></div>`;
   }
