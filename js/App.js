@@ -4,10 +4,9 @@ const NOMES_EXEMPLO = ['Breno', 'Caio', 'Diego', 'Fábio', 'Gui', 'Henrique', 'I
 class App {
   constructor(dadosIniciais) {
     this.armazenamento = new Armazenamento('pelada-segment-v1');
-    this.historico = new Historico();
     this.pelada = this.carregar(dadosIniciais);
     const $ = id => document.getElementById(id);
-    this.el = { nota: $('note'), entrada: $('addn'), desfazer: $('undo'), nova: $('reset') };
+    this.el = { nota: $('note'), entrada: $('addn'), nova: $('reset') };
     this.aviso = new Aviso($('toast'));
     this.placar = new PlacarView($('board'));
     this.fila = new FilaView($('queue'), $('qcount'));
@@ -15,6 +14,8 @@ class App {
     this.menu = new MenuJogador($('dlg'), (acao, id, valor) => this.acaoJogador(acao, id, valor));
     this.ajustes = new AjustesView((campo, valor) => this.mudarRegra(campo, valor));
     this.parOuImpar = new ParOuImparView($('dlg-pi'), indice => this.encerrar(Partida.EMPATE, indice));
+    this.pagamentos = new PagamentosView($('resumo'), $('pagantes'), $('pcount'));
+    this.navegacao = new Navegacao();
     this.confirmarNova = 0;
     this.ligarEventos($);
     setInterval(() => this.tique(), 250);
@@ -29,9 +30,8 @@ class App {
     return Pelada.exemplo(NOMES_EXEMPLO);
   }
 
-  // Toda ação que muda a pelada passa por aqui: guarda para o Desfazer e redesenha.
+  // Toda ação que muda a pelada passa por aqui: aplica, redesenha e salva.
   alterar(fn) {
-    this.historico.registrar(this.pelada);
     const r = fn();
     this.render();
     return r;
@@ -43,8 +43,8 @@ class App {
       const t = e.clipboardData?.getData('text') || '';
       if (t.includes('\n')) { e.preventDefault(); this.el.entrada.value = separarNomes(t).join(', '); }
     });
-    this.el.desfazer.addEventListener('click', () => this.desfazer());
-    $('copy').addEventListener('click', () => this.copiar());
+    $('copy').addEventListener('click', () => this.copiar(this.pelada.textoParaCompartilhar(), 'Times copiados'));
+    $('copy-pag').addEventListener('click', () => this.copiar(this.pelada.rateio.textoDeCobranca('Pelada do Segue-me'), 'Cobrança copiada'));
     this.el.nova.addEventListener('click', () => this.novaPelada());
     document.addEventListener('click', e => this.cliqueNaTela(e));
   }
@@ -60,11 +60,12 @@ class App {
     const p = this.pelada;
     switch (acao) {
       case 'comecar': return this.alterar(() => p.preencherCampo());
-      case 'gol': p.marcarGol(+d.valor, +d.delta); return this.render();
       case 'completar': return this.alterar(() => p.completar(+d.valor));
       case 'resultado': return this.encerrar(d.valor === Partida.EMPATE ? Partida.EMPATE : +d.valor);
       case 'relogio': p.cronometro.alternar(p.regras.segundos); return this.render();
       case 'zerar-relogio': p.cronometro.zerar(p.regras.segundos); return this.render();
+      case 'horas': return this.alterar(() => p.rateio.definirHoras(+d.valor));
+      case 'pagar': return this.pagar(d.valor);
       case 'limpar-exemplo': return this.alterar(() => { this.pelada = Pelada.nova(p.regras); });
     }
   }
@@ -101,10 +102,17 @@ class App {
     this.alterar(() => {
       if (acao === 'subir') p.fila.mover(id, -1);
       if (acao === 'descer') p.fila.mover(id, 1);
-      if (acao === 'salvar-nome') local.jogador.renomear(valor);
+      if (acao === 'salvar-nome') p.renomearJogador(id, valor);
       if (acao === 'remover') p.removerJogador(id);
+      if (acao === 'apagar') p.apagarJogador(id);
     });
-    if (acao === 'remover') this.aviso.mostrar(`${local.jogador.nome} saiu`);
+    if (acao === 'remover') this.aviso.mostrar(`${local.jogador.nome} saiu e continua nos pagamentos`);
+    if (acao === 'apagar') this.aviso.mostrar(`${local.jogador.nome} foi apagado`);
+  }
+
+  pagar(id) {
+    const pessoa = this.alterar(() => this.pelada.rateio.alternarPagamento(id));
+    if (pessoa) this.aviso.mostrar(pessoa.pago ? `Pagamento de ${pessoa.nome} confirmado` : `Pagamento de ${pessoa.nome} desfeito`);
   }
 
   mudarRegra(campo, valor) {
@@ -114,18 +122,10 @@ class App {
     });
   }
 
-  desfazer() {
-    const anterior = this.historico.desfazer();
-    if (!anterior) return;
-    this.pelada = Pelada.deJSON(anterior);
-    this.render();
-    this.aviso.mostrar('Desfeito');
-  }
-
-  async copiar() {
+  async copiar(texto, mensagem) {
     try {
-      await navigator.clipboard.writeText(this.pelada.textoParaCompartilhar());
-      this.aviso.mostrar('Times copiados');
+      await navigator.clipboard.writeText(texto);
+      this.aviso.mostrar(mensagem);
     } catch (e) {
       this.aviso.mostrar('Não foi possível copiar');
     }
@@ -171,11 +171,11 @@ class App {
     this.fila.render(p);
     this.jogos.render(p);
     this.ajustes.render(p.regras);
+    this.pagamentos.render(p.rateio);
     this.el.nota.className = p.exemplo ? 'note' : '';
     this.el.nota.innerHTML = p.exemplo
       ? `<span>Nomes de exemplo para testar as regras: com 13 jogadores o Time 3 tem só 3; se o Time 2 perder, os 2 primeiros dele completam o Time 3.</span>
          <button type="button" data-acao="limpar-exemplo">Começar do zero</button>` : '';
-    this.el.desfazer.disabled = this.historico.vazio;
     this.salvar();
   }
 }
