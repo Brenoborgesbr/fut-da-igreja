@@ -43,15 +43,23 @@ export class Pelada {
     return this.campo.length === 1 ? !this.fila.vazia : this.totalDeJogadores > 1;
   }
 
-  encerrar(resultado) {
+  // Empate com saída dos dois: o par ou ímpar decide quem volta primeiro para a fila.
+  precisaDeParOuImpar(resultado) {
+    return resultado === Partida.EMPATE && this.regras.empate === Regras.EMPATE_SAEM_OS_DOIS;
+  }
+
+  // vencedorParOuImpar: índice (0 ou 1) do time em campo que ganhou o par ou ímpar.
+  encerrar(resultado, vencedorParOuImpar = null) {
     if (!this.emJogo) return null;
     const [a, b] = this.campo;
-    const partida = new Partida(a.numero, b.numero, a.gols, b.gols, resultado);
+    const sorteio = this.precisaDeParOuImpar(resultado) && vencedorParOuImpar !== null ? +vencedorParOuImpar : null;
+    const partida = new Partida(a.numero, b.numero, a.gols, b.gols, resultado, Date.now(),
+      sorteio === null ? null : this.campo[sorteio].numero);
     this.partidas.unshift(partida);
     a.marcarQueJogaram();
     b.marcarQueJogaram();
 
-    const { saem, fica } = this.definirQuemSai(resultado);
+    const { saem, fica } = this.definirQuemSai(resultado, sorteio);
     saem.forEach(t => this.fila.entrarNoFim(t.jogadores));
     this.campo = [];
     if (fica) {
@@ -62,10 +70,13 @@ export class Pelada {
     return partida;
   }
 
-  definirQuemSai(resultado) {
+  // A ordem de "saem" é a ordem em que os times voltam para a fila.
+  definirQuemSai(resultado, vencedorParOuImpar = null) {
     const [a, b] = this.campo;
     if (resultado === Partida.EMPATE) {
-      return this.regras.empate === Regras.EMPATE_SAEM_OS_DOIS ? { saem: [b, a], fica: null } : { saem: [a], fica: b };
+      if (this.regras.empate !== Regras.EMPATE_SAEM_OS_DOIS) return { saem: [a], fica: b };
+      // Quem ganhou o par ou ímpar entra na fila na frente de quem perdeu.
+      return { saem: vencedorParOuImpar === 0 ? [a, b] : [b, a], fica: null };
     }
     const vencedor = this.campo[resultado], perdedor = this.campo[1 - resultado];
     vencedor.registrarVitoria();
