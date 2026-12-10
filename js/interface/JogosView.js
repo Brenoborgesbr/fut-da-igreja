@@ -1,7 +1,5 @@
-import { plural } from '../servicos/texto.js';
-
 // Lista dos jogos terminados, do mais recente para o mais antigo.
-export class JogosView {
+class JogosView {
   constructor(lista, contador) {
     this.lista = lista;
     this.contador = contador;

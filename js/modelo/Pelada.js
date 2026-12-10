@@ -1,13 +1,6 @@
-import { Jogador } from './Jogador.js';
-import { Time } from './Time.js';
-import { FilaDeEspera } from './FilaDeEspera.js';
-import { Cronometro } from './Cronometro.js';
-import { Regras } from './Regras.js';
-import { Partida } from './Partida.js';
-
 // Regra principal da pelada: times por ordem de chegada, quem perde sai,
 // e o time que perdeu é quebrado para completar o próximo quando faltar gente.
-export class Pelada {
+class Pelada {
   constructor({ regras = new Regras(), fila = new FilaDeEspera(), campo = [], proximoNumero = 1,
     partidas = [], cronometro = null, exemplo = false } = {}) {
     this.regras = regras;

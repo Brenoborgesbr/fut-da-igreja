@@ -1,5 +1,5 @@
 // Cronômetro regressivo do jogo. Guarda o instante de início para não perder tempo em segundo plano.
-export class Cronometro {
+class Cronometro {
   constructor(segundos = 600, rodando = false, inicio = 0) {
     this.segundos = segundos;
     this.rodando = rodando;

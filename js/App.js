@@ -1,20 +1,7 @@
-import { Pelada } from './modelo/Pelada.js';
-import { Partida } from './modelo/Partida.js';
-import { Armazenamento } from './servicos/Armazenamento.js';
-import { Historico } from './servicos/Historico.js';
-import { separarNomes } from './servicos/texto.js';
-import { Aviso } from './interface/Aviso.js';
-import { PlacarView } from './interface/PlacarView.js';
-import { FilaView } from './interface/FilaView.js';
-import { JogosView } from './interface/JogosView.js';
-import { MenuJogador } from './interface/MenuJogador.js';
-import { AjustesView } from './interface/AjustesView.js';
-import { ParOuImparView } from './interface/ParOuImparView.js';
-
 const NOMES_EXEMPLO = ['Breno', 'Caio', 'Diego', 'Fábio', 'Gui', 'Henrique', 'Igor', 'João', 'Léo', 'Marcos', 'Nando', 'Otávio', 'Pedro'];
 
 // Controlador: recebe as ações da tela, aplica na Pelada, salva e redesenha.
-export class App {
+class App {
   constructor(dadosIniciais) {
     this.armazenamento = new Armazenamento('pelada-segment-v1');
     this.historico = new Historico();

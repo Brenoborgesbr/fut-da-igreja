@@ -1,7 +1,5 @@
-import { Jogador } from './Jogador.js';
-
 // Um time em campo: número, atletas, gols do jogo atual e vitórias seguidas.
-export class Time {
+class Time {
   constructor(numero, jogadores = [], gols = 0, sequencia = 0) {
     this.numero = numero;
     this.jogadores = jogadores;
