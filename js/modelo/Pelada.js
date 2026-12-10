@@ -38,8 +38,17 @@ class Pelada {
     this.cronometro.zerar(this.regras.segundos);
   }
 
+  // A primeira partida só começa com dois times completos (10 nomes com 5 por time).
+  get minimoParaComecar() {
+    return this.regras.tamanho * 2;
+  }
+
+  get faltamParaComecar() {
+    return Math.max(0, this.minimoParaComecar - this.totalDeJogadores);
+  }
+
   podeComecar() {
-    return this.campo.length === 1 ? !this.fila.vazia : this.totalDeJogadores > 1;
+    return this.campo.length === 1 ? !this.fila.vazia : this.faltamParaComecar === 0;
   }
 
   // Empate com saída dos dois: o par ou ímpar decide quem volta primeiro para a fila.

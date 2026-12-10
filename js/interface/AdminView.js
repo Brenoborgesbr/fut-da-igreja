@@ -36,7 +36,7 @@ class AdminView {
 
   renderLogin() {
     this.el.innerHTML = `<div class="caixa"><h2>Entrar como admin</h2>
-      <p>Sem entrar, você vê a pelada e os pagamentos, mas não altera nada.</p>
+      <p>Sem entrar, você já pode pôr nomes e marcar resultados. Só o admin vê os pagamentos e muda as regras.</p>
       <form id="form-login" class="login">
         <label for="login-email">E-mail</label>
         <input id="login-email" type="email" autocomplete="username" required>
