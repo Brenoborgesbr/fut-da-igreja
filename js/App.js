@@ -9,6 +9,7 @@ import { FilaView } from './interface/FilaView.js';
 import { JogosView } from './interface/JogosView.js';
 import { MenuJogador } from './interface/MenuJogador.js';
 import { AjustesView } from './interface/AjustesView.js';
+import { ParOuImparView } from './interface/ParOuImparView.js';
 
 const NOMES_EXEMPLO = ['Breno', 'Caio', 'Diego', 'Fábio', 'Gui', 'Henrique', 'Igor', 'João', 'Léo', 'Marcos', 'Nando', 'Otávio', 'Pedro'];
 
@@ -26,6 +27,7 @@ export class App {
     this.jogos = new JogosView($('hist'), $('gcount'));
     this.menu = new MenuJogador($('dlg'), (acao, id, valor) => this.acaoJogador(acao, id, valor));
     this.ajustes = new AjustesView((campo, valor) => this.mudarRegra(campo, valor));
+    this.parOuImpar = new ParOuImparView($('dlg-pi'), indice => this.encerrar(Partida.EMPATE, indice));
     this.confirmarNova = 0;
     this.ligarEventos($);
     setInterval(() => this.tique(), 250);
@@ -88,9 +90,14 @@ export class App {
     this.aviso.mostrar(nomes.length > 1 ? `${nomes.length} nomes adicionados` : `${nomes[0]} entrou na fila`);
   }
 
-  encerrar(resultado) {
-    const partida = this.alterar(() => this.pelada.encerrar(resultado));
-    if (partida) this.aviso.mostrar(partida.empate ? 'Empate registrado' : `Vitória do Time ${partida.vencedor}`);
+  // No empate em que os dois saem, primeiro pergunta quem ganhou o par ou ímpar.
+  encerrar(resultado, vencedorParOuImpar = null) {
+    const p = this.pelada;
+    if (p.precisaDeParOuImpar(resultado) && vencedorParOuImpar === null) return this.parOuImpar.abrir(p.campo);
+    const partida = this.alterar(() => p.encerrar(resultado, vencedorParOuImpar));
+    if (!partida) return;
+    if (partida.parOuImpar) this.aviso.mostrar(`Empate: Time ${partida.parOuImpar} tem prioridade na fila`);
+    else this.aviso.mostrar(partida.empate ? 'Empate registrado' : `Vitória do Time ${partida.vencedor}`);
   }
 
   abrirJogador(id) {

@@ -91,3 +91,4 @@ dialog .row button{flex:1 1 45%}
 .fechar{margin-top:8px}
 .fechar button{flex:1}
 .rn{flex:1 1 100%;font:16px Barlow,sans-serif;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--bg);color:var(--ink)}
+.pi-time{flex:1 1 45%;background:var(--c);color:#082b16;border:0;font-weight:700}

@@ -16,7 +16,8 @@ export class JogosView {
   }
 
   linha(p) {
-    const r = p.empate ? 'empate' : `venceu Time ${p.vencedor}`;
+    const r = !p.empate ? `venceu Time ${p.vencedor}`
+      : p.parOuImpar ? `empate, Time ${p.parOuImpar} ganhou o par ou ímpar` : 'empate';
     return `<li><time>${p.horario}</time><span>Time ${p.timeA} × Time ${p.timeB}, ${r}</span><span class="res">${p.golsA} × ${p.golsB}</span></li>`;
   }
 }
