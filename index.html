@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pelada do Segue-me</title>
-<meta name="claude:search" content="Gerenciador de pelada de futebol, feito em classes JavaScript, por ordem de chegada. Adicione nomes a qualquer momento, forme times de cinco automaticamente, marque placar e cronômetro, registre quem venceu e veja a fila dos próximos times. Visual de campo de futebol verde com placar e lista de times, parecido com um app de rachão ou fila de futebol society.">
+<meta name="claude:search" content="Gerenciador de pelada de futebol, feito em classes JavaScript, por ordem de chegada. Adicione nomes a qualquer momento, forme times de cinco automaticamente, use o cronômetro, registre vitória ou empate, resolva empates no par ou ímpar e veja a fila dos próximos times. Uma página de pagamentos divide o valor do campo por hora entre todos e confirma quem pagou. Todos acompanham ao vivo, adicionam nomes e registram vencedores; só admins, com login, veem os pagamentos e mudam as regras. Visual de campo de futebol verde com lista de times, parecido com um app de rachão ou fila de futebol society.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/estilo.css">
@@ -13,11 +13,28 @@
 <section class="pitch">
   <div class="top">
     <h1>Pelada do Segue-me</h1>
-    <button id="undo" type="button" aria-label="Desfazer última ação">Desfazer</button>
+    <nav class="abas" aria-label="Páginas">
+      <a href="#jogo" data-aba="jogo">Jogo</a>
+      <a href="#pagamentos" data-aba="pagamentos" class="so-admin">Pagamentos</a>
+      <a href="#admin" data-aba="admin">Admin</a>
+    </nav>
   </div>
-  <div class="board" id="board"></div>
+  <p class="modo" id="modo" role="status"></p>
+  <div class="board" id="board" data-pagina="jogo"></div>
+  <div class="resumo" id="resumo" data-pagina="pagamentos" hidden></div>
 </section>
-<main>
+<main class="pag" data-pagina="pagamentos" hidden>
+  <section>
+    <h2 class="sec">Todos da pelada <small id="pcount"></small></h2>
+    <ol class="pagantes" id="pagantes"></ol>
+    <p class="hint-pag">Quem chega na página Jogo entra aqui. Quem é tirado do jogo continua na lista para pagar; só admins tiram daqui.</p>
+    <div class="row"><button type="button" id="copy-pag">Copiar cobrança para o grupo</button></div>
+  </section>
+</main>
+<main class="pag" data-pagina="admin" hidden>
+  <section id="admin-area"></section>
+</main>
+<main data-pagina="jogo">
   <form class="add" id="addf">
     <input id="addn" autocomplete="off" placeholder="Nome de quem chegou" aria-label="Nome do jogador">
     <button type="submit">Chegou</button>
@@ -33,19 +50,20 @@
     <ol class="hist" id="hist"></ol>
     <details id="cfg">
       <summary>Regras e ajustes</summary>
-      <div class="set">
+      <p class="hint-pag nao-admin">Só admins mudam as regras da partida.</p>
+      <div class="set so-admin">
         <label for="s-size">Jogadores por time</label>
         <select id="s-size"></select>
         <label for="s-dur">Tempo de jogo</label>
         <select id="s-dur"></select>
         <label for="s-draw">No empate</label>
-        <select id="s-draw"><option value="both">Saem os dois</option><option value="old">Sai quem estava em campo</option></select>
+        <select id="s-draw"><option value="both">Saem os dois (par ou ímpar)</option><option value="old">Sai quem estava em campo</option></select>
         <label for="s-lim">Vitórias seguidas</label>
         <select id="s-lim"><option value="0">Sem limite</option><option value="2">Sai após 2</option><option value="3">Sai após 3</option></select>
       </div>
       <div class="row">
         <button type="button" id="copy">Copiar times</button>
-        <button type="button" id="reset" class="danger">Nova pelada</button>
+        <button type="button" id="reset" class="danger so-admin">Nova pelada</button>
       </div>
     </details>
   </section>
@@ -56,7 +74,42 @@
   <div class="row" id="dact"></div>
   <div class="row fechar"><button type="button" id="dclose">Fechar</button></div>
 </dialog>
+<dialog id="dlg-pi" aria-labelledby="pi-titulo">
+  <h2 id="pi-titulo">Empate! Bater par ou ímpar</h2>
+  <p id="pi-texto"></p>
+  <div class="row" id="pi-times"></div>
+  <div class="row fechar"><button type="button" id="pi-cancelar">Voltar ao jogo</button></div>
+</dialog>
 <div class="toast" id="toast" role="status"></div>
-<script type="module" src="js/main.js"></script>
+<!-- Scripts comuns (sem módulos) para o app abrir direto do arquivo, sem servidor. A ordem importa: cada arquivo usa as classes dos anteriores. -->
+<!-- Biblioteca oficial do Supabase (versão fixa). Sem internet, o app abre só para ver a última versão salva. -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js" defer></script>
+<script src="js/config.js" defer></script>
+<script src="js/servicos/texto.js" defer></script>
+<script src="js/servicos/Armazenamento.js" defer></script>
+<script src="js/servicos/BancoDeDados.js" defer></script>
+<script src="js/servicos/Autenticacao.js" defer></script>
+<script src="js/servicos/PagamentosBanco.js" defer></script>
+<script src="js/modelo/Jogador.js" defer></script>
+<script src="js/modelo/Time.js" defer></script>
+<script src="js/modelo/FilaDeEspera.js" defer></script>
+<script src="js/modelo/Cronometro.js" defer></script>
+<script src="js/modelo/Regras.js" defer></script>
+<script src="js/modelo/Partida.js" defer></script>
+<script src="js/modelo/Participante.js" defer></script>
+<script src="js/modelo/Rateio.js" defer></script>
+<script src="js/modelo/Pelada.js" defer></script>
+<script src="js/interface/Aviso.js" defer></script>
+<script src="js/interface/PlacarView.js" defer></script>
+<script src="js/interface/FilaView.js" defer></script>
+<script src="js/interface/JogosView.js" defer></script>
+<script src="js/interface/MenuJogador.js" defer></script>
+<script src="js/interface/AjustesView.js" defer></script>
+<script src="js/interface/ParOuImparView.js" defer></script>
+<script src="js/interface/PagamentosView.js" defer></script>
+<script src="js/interface/AdminView.js" defer></script>
+<script src="js/interface/Navegacao.js" defer></script>
+<script src="js/App.js" defer></script>
+<script src="js/main.js" defer></script>
 </body>
 </html>

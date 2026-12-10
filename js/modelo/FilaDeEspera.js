@@ -1,7 +1,5 @@
-import { Jogador } from './Jogador.js';
-
 // A fila de quem está de fora, em ordem de entrada nos próximos times.
-export class FilaDeEspera {
+class FilaDeEspera {
   constructor(jogadores = []) {
     this.jogadores = jogadores;
   }

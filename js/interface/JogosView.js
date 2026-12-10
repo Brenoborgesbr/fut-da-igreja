@@ -1,7 +1,5 @@
-import { plural } from '../servicos/texto.js';
-
 // Lista dos jogos terminados, do mais recente para o mais antigo.
-export class JogosView {
+class JogosView {
   constructor(lista, contador) {
     this.lista = lista;
     this.contador = contador;
@@ -16,7 +14,8 @@ export class JogosView {
   }
 
   linha(p) {
-    const r = p.empate ? 'empate' : `venceu Time ${p.vencedor}`;
-    return `<li><time>${p.horario}</time><span>Time ${p.timeA} × Time ${p.timeB}, ${r}</span><span class="res">${p.golsA} × ${p.golsB}</span></li>`;
+    const r = !p.empate ? `venceu Time ${p.vencedor}`
+      : p.parOuImpar ? `empate, Time ${p.parOuImpar} ganhou o par ou ímpar` : 'empate';
+    return `<li><time>${p.horario}</time><span>Time ${p.timeA} × Time ${p.timeB}, ${r}</span></li>`;
   }
 }

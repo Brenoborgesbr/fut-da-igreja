@@ -1,5 +1,5 @@
 // Campos de "Regras e ajustes": monta as opções e avisa o controlador a cada mudança.
-export class AjustesView {
+class AjustesView {
   constructor(aoMudar) {
     this.tamanho = document.getElementById('s-size');
     this.minutos = document.getElementById('s-dur');

@@ -20,6 +20,10 @@ button:disabled{opacity:.45;cursor:default}
 .top{display:flex;align-items:center;gap:10px;justify-content:space-between;position:relative;z-index:1;max-width:1100px;margin:0 auto 14px}
 .top h1{font-size:clamp(28px,6vw,40px);font-weight:800}
 .top button{background:#ffffff1f;border-color:#ffffff40;color:#fff}
+.abas{display:flex;gap:4px;background:#00000040;border-radius:12px;padding:4px}
+.abas a{color:#fff;text-decoration:none;font-weight:600;min-height:40px;display:flex;align-items:center;padding:0 14px;border-radius:9px}
+.abas a[aria-current=page]{background:#fff;color:var(--pitch)}
+.abas a:focus-visible{outline:3px solid var(--a);outline-offset:2px}
 .board{position:relative;z-index:1;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(8px,2vw,24px);align-items:start}
 .team{background:#062d17cc;border-radius:14px;padding:12px;border-top:6px solid var(--c)}
 .team h2{font-size:26px;font-weight:800;display:flex;justify-content:space-between;align-items:baseline;gap:6px}
@@ -30,9 +34,6 @@ button:disabled{opacity:.45;cursor:default}
 .shirt{flex:none;width:24px;height:24px;border-radius:6px 6px 8px 8px;background:var(--c);color:#082b16;font:800 13px/24px "Barlow Condensed",sans-serif;text-align:center}
 .team li.gap{color:#ffffff80;font-style:italic;cursor:default}
 .team li.gap .shirt{background:transparent;border:1.5px dashed #ffffff70}
-.score{display:flex;align-items:center;justify-content:center;gap:8px}
-.score button{width:44px;padding:0;background:#ffffff1f;border-color:#ffffff40;color:#fff;font-size:22px}
-.score .big{font-size:clamp(48px,9vw,72px);font-weight:800;min-width:1.2em;text-align:center}
 .win{width:100%;background:var(--c);color:#082b16;border:0;font-weight:700}
 .mid{display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:8px}
 .clock{font:800 clamp(34px,7vw,52px)/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;background:#00000055;border-radius:10px;padding:8px 12px}
@@ -66,10 +67,9 @@ h2.sec small{font:500 14px Barlow,sans-serif;color:var(--mut)}
 .tag.new{background:color-mix(in srgb,var(--pitch) 18%,transparent);color:light-dark(#0a6a33,#6fd99a)}
 .none{color:var(--mut);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:18px;text-align:center}
 .hist{list-style:none;margin:0 0 20px;padding:0;background:var(--card);border:1px solid var(--line);border-radius:12px}
-.hist li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;padding:9px 12px;border-top:1px solid var(--line);align-items:center}
+.hist li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:9px 12px;border-top:1px solid var(--line);align-items:center}
 .hist li:first-child{border-top:0}
 .hist time{color:var(--mut);font-size:14px;white-space:nowrap}
-.hist .res{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 14px 12px}
 summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 .set{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;align-items:center;margin-bottom:12px}
@@ -91,3 +91,53 @@ dialog .row button{flex:1 1 45%}
 .fechar{margin-top:8px}
 .fechar button{flex:1}
 .rn{flex:1 1 100%;font:16px Barlow,sans-serif;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--bg);color:var(--ink)}
+.pi-time{flex:1 1 45%;background:var(--c);color:#082b16;border:0;font-weight:700}
+[hidden]{display:none!important}
+.team ol{margin-top:10px}
+.resumo{position:relative;z-index:1;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(12px,2vw,24px);background:#062d17cc;border-radius:14px;padding:clamp(14px,3vw,24px)}
+.resumo .rotulo{display:block;color:#cfe6d6;font-size:14px;font-weight:600}
+.resumo .valor .big{display:block;font-size:clamp(56px,11vw,88px);font-weight:800;color:var(--a);font-variant-numeric:tabular-nums;white-space:nowrap}
+.resumo .conta{display:block;color:#d6ecdd;font-size:15px;margin-top:6px}
+.resumo .conta b{color:#fff;white-space:nowrap}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.hora{background:#ffffff1f;border-color:#ffffff40;color:#fff;font:800 22px "Barlow Condensed",sans-serif;min-height:52px}
+.hora[aria-pressed=true]{background:var(--a);border-color:var(--a);color:#082b16}
+.progresso{grid-column:1/-1}
+.barra{height:12px;border-radius:99px;background:#ffffff26;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--a);border-radius:99px;transition:width .3s}
+.nums{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:10px;color:#d6ecdd;font-size:15px}
+.nums b{color:#fff;font-size:17px;white-space:nowrap}
+main.pag{grid-template-columns:minmax(0,1fr);max-width:760px}
+.pagantes{list-style:none;margin:0 0 12px;padding:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pagantes li{display:flex;align-items:center;gap:10px;padding:8px 12px;border-top:1px solid var(--line)}
+.pagantes li:first-child{border-top:0}
+.pagantes li.none{display:block;color:var(--mut);text-align:center;padding:18px}
+.pagantes .nm small{display:block;color:var(--mut);font-size:14px}
+.pagantes li.pago{background:color-mix(in srgb,var(--pitch) 9%,var(--card))}
+.pagantes li.pago .nm small{color:light-dark(#0a6a33,#6fd99a);font-weight:600}
+.confirmar{flex:none;background:var(--pitch);color:#fff;border:0;font-weight:700}
+.desfazer-pag{flex:none;color:var(--mut);font-size:15px}
+.hint-pag{color:var(--mut);font-size:14px;margin:0 0 12px}
+@media(max-width:560px){.resumo{grid-template-columns:minmax(0,1fr)}.top{flex-wrap:wrap}.confirmar{padding:0 10px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){.barra i{transition:none}}
+.modo{position:relative;z-index:1;max-width:1100px;margin:-6px auto 12px;font-size:14px;color:#d6ecdd}
+.modo a{color:#fff;font-weight:600}
+body[data-modo=offline] [data-acao]:not(.hora),body[data-modo=offline] #addf,body[data-modo=offline] .hint,body[data-modo=offline] #cfg .set,body[data-modo=offline] #reset{display:none!important}
+body[data-modo=offline] .hora{pointer-events:none}
+body[data-modo=offline] .team li,body[data-modo=offline] .qteam li{cursor:default}
+.caixa{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.caixa h2{font:800 26px "Barlow Condensed",sans-serif;margin:0 0 6px}
+.caixa p{margin:0 0 12px;color:var(--mut)}
+.login{display:grid;gap:6px;max-width:360px}
+.login label{font-weight:600;margin-top:6px}
+.login input{font:16px Barlow,sans-serif;min-height:48px;border:1.5px solid var(--line);border-radius:10px;padding:0 14px;background:var(--bg);color:var(--ink)}
+.login button{background:var(--pitch);color:#fff;border:0;font-weight:700;min-height:48px;margin-top:8px}
+.erro{color:var(--warn);min-height:1.2em;margin:4px 0 0!important}
+.admins{list-style:none;margin:0 0 14px;padding:0}
+.admins li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.admins li:first-child{border-top:0}
+.admins small{color:var(--mut)}
+.link{min-height:0;padding:2px 0;border:0;background:none;color:var(--warn);font-size:14px;text-decoration:underline}
+.pagantes .nm small{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px}
+body:not([data-modo=admin]) .so-admin{display:none!important}
+body[data-modo=admin] .nao-admin{display:none}

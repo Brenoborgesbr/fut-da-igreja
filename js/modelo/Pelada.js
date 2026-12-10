@@ -1,13 +1,7 @@
-import { Jogador } from './Jogador.js';
-import { Time } from './Time.js';
-import { FilaDeEspera } from './FilaDeEspera.js';
-import { Cronometro } from './Cronometro.js';
-import { Regras } from './Regras.js';
-import { Partida } from './Partida.js';
-
 // Regra principal da pelada: times por ordem de chegada, quem perde sai,
 // e o time que perdeu é quebrado para completar o próximo quando faltar gente.
-export class Pelada {
+// Os pagamentos ficam à parte (Rateio), porque só admins podem vê-los.
+class Pelada {
   constructor({ regras = new Regras(), fila = new FilaDeEspera(), campo = [], proximoNumero = 1,
     partidas = [], cronometro = null, exemplo = false } = {}) {
     this.regras = regras;
@@ -27,8 +21,13 @@ export class Pelada {
     return this.fila.tamanho + this.campo.reduce((s, t) => s + t.tamanho, 0);
   }
 
+  // Quem chega entra na fila. Devolve os jogadores criados (para a lista de pagamento).
   adicionar(nomes) {
-    nomes.forEach(n => this.fila.chegar(new Jogador(n)));
+    return nomes.map(n => {
+      const jogador = new Jogador(n);
+      this.fila.chegar(jogador);
+      return jogador;
+    });
   }
 
   // Forma times com os primeiros da fila até ter dois em campo.
@@ -43,29 +42,37 @@ export class Pelada {
     return this.campo.length === 1 ? !this.fila.vazia : this.totalDeJogadores > 1;
   }
 
-  encerrar(resultado) {
+  // Empate com saída dos dois: o par ou ímpar decide quem volta primeiro para a fila.
+  precisaDeParOuImpar(resultado) {
+    return resultado === Partida.EMPATE && this.regras.empate === Regras.EMPATE_SAEM_OS_DOIS;
+  }
+
+  // vencedorParOuImpar: índice (0 ou 1) do time em campo que ganhou o par ou ímpar.
+  encerrar(resultado, vencedorParOuImpar = null) {
     if (!this.emJogo) return null;
     const [a, b] = this.campo;
-    const partida = new Partida(a.numero, b.numero, a.gols, b.gols, resultado);
+    const sorteio = this.precisaDeParOuImpar(resultado) && vencedorParOuImpar !== null ? +vencedorParOuImpar : null;
+    const partida = new Partida(a.numero, b.numero, resultado, Date.now(),
+      sorteio === null ? null : this.campo[sorteio].numero);
     this.partidas.unshift(partida);
     a.marcarQueJogaram();
     b.marcarQueJogaram();
 
-    const { saem, fica } = this.definirQuemSai(resultado);
+    const { saem, fica } = this.definirQuemSai(resultado, sorteio);
     saem.forEach(t => this.fila.entrarNoFim(t.jogadores));
     this.campo = [];
-    if (fica) {
-      fica.zerarPlacar();
-      this.campo.push(fica);
-    }
+    if (fica) this.campo.push(fica);
     this.preencherCampo();
     return partida;
   }
 
-  definirQuemSai(resultado) {
+  // A ordem de "saem" é a ordem em que os times voltam para a fila.
+  definirQuemSai(resultado, vencedorParOuImpar = null) {
     const [a, b] = this.campo;
     if (resultado === Partida.EMPATE) {
-      return this.regras.empate === Regras.EMPATE_SAEM_OS_DOIS ? { saem: [b, a], fica: null } : { saem: [a], fica: b };
+      if (this.regras.empate !== Regras.EMPATE_SAEM_OS_DOIS) return { saem: [a], fica: b };
+      // Quem ganhou o par ou ímpar entra na fila na frente de quem perdeu.
+      return { saem: vencedorParOuImpar === 0 ? [a, b] : [b, a], fica: null };
     }
     const vencedor = this.campo[resultado], perdedor = this.campo[1 - resultado];
     vencedor.registrarVitoria();
@@ -80,10 +87,6 @@ export class Pelada {
     time.adicionar(this.fila.retirar(time.vagas(this.regras.tamanho)));
   }
 
-  marcarGol(indice, delta) {
-    this.campo[indice]?.marcarGol(delta);
-  }
-
   // Procura um jogador na fila ou em campo e diz onde ele está.
   localizar(id) {
     const naFila = this.fila.buscar(id);
@@ -95,6 +98,11 @@ export class Pelada {
     return null;
   }
 
+  renomearJogador(id, nome) {
+    this.localizar(id)?.jogador.renomear(nome);
+  }
+
+  // Tira do jogo ("foi embora"). A lista de pagamento é cuidada à parte.
   removerJogador(id) {
     return this.fila.remover(id) || this.campo.map(t => t.remover(id)).find(Boolean) || null;
   }
