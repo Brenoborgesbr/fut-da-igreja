@@ -1,6 +1,6 @@
 // Registro de um jogo terminado. resultado: 0 (venceu o time A), 1 (venceu o B) ou 'draw'.
 // parOuImpar: número do time que ganhou o par ou ímpar num empate em que os dois saem.
-export class Partida {
+class Partida {
   static EMPATE = 'draw';
 
   constructor(timeA, timeB, golsA, golsB, resultado, quando = Date.now(), parOuImpar = null) {

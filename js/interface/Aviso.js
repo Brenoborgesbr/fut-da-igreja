@@ -1,5 +1,5 @@
 // Mensagem curta no rodapé da tela.
-export class Aviso {
+class Aviso {
   constructor(elemento) {
     this.el = elemento;
     this.timer = 0;

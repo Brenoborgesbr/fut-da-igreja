@@ -1,5 +1,5 @@
 // Um atleta da pelada. "jaJogou" decide a posição de quem chega depois.
-export class Jogador {
+class Jogador {
   constructor(nome, id = Jogador.novoId(), jaJogou = false) {
     this.id = id;
     this.nome = nome;

@@ -1,6 +1,6 @@
 // Janela do empate: avisa para bater par ou ímpar e pergunta qual time ganhou.
 // Quem ganha volta para a fila na frente do outro time.
-export class ParOuImparView {
+class ParOuImparView {
   constructor(dialogo, aoEscolher) {
     this.dlg = dialogo;
     this.texto = dialogo.querySelector('#pi-texto');

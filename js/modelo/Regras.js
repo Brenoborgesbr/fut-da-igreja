@@ -1,5 +1,5 @@
 // Ajustes da pelada.
-export class Regras {
+class Regras {
   static EMPATE_SAEM_OS_DOIS = 'both';
   static EMPATE_SAI_QUEM_ESTAVA = 'old';
 

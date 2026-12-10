@@ -1,7 +1,5 @@
-import { escapar, plural } from '../servicos/texto.js';
-
 // Desenha a fila de espera dividida em próximos times.
-export class FilaView {
+class FilaView {
   constructor(lista, contador) {
     this.lista = lista;
     this.contador = contador;

@@ -63,6 +63,25 @@
   <div class="row fechar"><button type="button" id="pi-cancelar">Voltar ao jogo</button></div>
 </dialog>
 <div class="toast" id="toast" role="status"></div>
-<script type="module" src="js/main.js"></script>
+<!-- Scripts comuns (sem módulos) para o app abrir direto do arquivo, sem servidor. A ordem importa: cada arquivo usa as classes dos anteriores. -->
+<script src="js/servicos/texto.js" defer></script>
+<script src="js/servicos/Armazenamento.js" defer></script>
+<script src="js/servicos/Historico.js" defer></script>
+<script src="js/modelo/Jogador.js" defer></script>
+<script src="js/modelo/Time.js" defer></script>
+<script src="js/modelo/FilaDeEspera.js" defer></script>
+<script src="js/modelo/Cronometro.js" defer></script>
+<script src="js/modelo/Regras.js" defer></script>
+<script src="js/modelo/Partida.js" defer></script>
+<script src="js/modelo/Pelada.js" defer></script>
+<script src="js/interface/Aviso.js" defer></script>
+<script src="js/interface/PlacarView.js" defer></script>
+<script src="js/interface/FilaView.js" defer></script>
+<script src="js/interface/JogosView.js" defer></script>
+<script src="js/interface/MenuJogador.js" defer></script>
+<script src="js/interface/AjustesView.js" defer></script>
+<script src="js/interface/ParOuImparView.js" defer></script>
+<script src="js/App.js" defer></script>
+<script src="js/main.js" defer></script>
 </body>
 </html>

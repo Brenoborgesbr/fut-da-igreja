@@ -1,7 +1,5 @@
-import { escapar } from '../servicos/texto.js';
-
 // Janela que abre ao tocar num nome: subir, descer, renomear ou "foi embora".
-export class MenuJogador {
+class MenuJogador {
   constructor(dialogo, aoEscolher) {
     this.dlg = dialogo;
     this.nome = dialogo.querySelector('#dname');

@@ -1,8 +1,5 @@
-import { escapar, plural } from '../servicos/texto.js';
-import { Cronometro } from '../modelo/Cronometro.js';
-
 // Desenha o campo: os dois times, placar, cronômetro e botões de resultado.
-export class PlacarView {
+class PlacarView {
   static CORES = ['var(--a)', 'var(--b)'];
 
   constructor(elemento) {

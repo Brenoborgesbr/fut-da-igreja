@@ -1,5 +1,5 @@
 // Guarda a pelada no aparelho (localStorage). Falhas são ignoradas: o app segue funcionando.
-export class Armazenamento {
+class Armazenamento {
   constructor(chave) {
     this.chave = chave;
   }

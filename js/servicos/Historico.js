@@ -1,5 +1,5 @@
 // Pilha de estados para o botão Desfazer.
-export class Historico {
+class Historico {
   constructor(limite = 60) {
     this.limite = limite;
     this.estados = [];
