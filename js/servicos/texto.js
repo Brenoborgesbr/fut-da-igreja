@@ -16,3 +16,14 @@ function separarNomes(texto) {
 function plural(n, um, varios) {
   return `${n} ${n === 1 ? um : varios}`;
 }
+
+// JSON com as chaves em ordem alfabética. Serve para comparar a pelada local com a do banco,
+// que pode devolver as mesmas chaves em outra ordem.
+function jsonCanonico(valor) {
+  if (Array.isArray(valor)) return `[${valor.map(jsonCanonico).join(',')}]`;
+  if (valor && typeof valor === 'object') {
+    return `{${Object.keys(valor).sort().filter(k => valor[k] !== undefined)
+      .map(k => `${JSON.stringify(k)}:${jsonCanonico(valor[k])}`).join(',')}}`;
+  }
+  return JSON.stringify(valor ?? null);
+}

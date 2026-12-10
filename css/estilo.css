@@ -120,3 +120,20 @@ main.pag{grid-template-columns:minmax(0,1fr);max-width:760px}
 .hint-pag{color:var(--mut);font-size:14px;margin:0 0 12px}
 @media(max-width:560px){.resumo{grid-template-columns:minmax(0,1fr)}.top{flex-wrap:wrap}.confirmar{padding:0 10px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){.barra i{transition:none}}
+.modo{position:relative;z-index:1;max-width:1100px;margin:-6px auto 12px;font-size:14px;color:#d6ecdd}
+.modo a{color:#fff;font-weight:600}
+body[data-modo=visitante] [data-acao]:not(.hora),body[data-modo=visitante] #addf,body[data-modo=visitante] .hint,body[data-modo=visitante] #cfg .set,body[data-modo=visitante] #reset{display:none!important}
+body[data-modo=visitante] .hora{pointer-events:none}
+body[data-modo=visitante] .team li,body[data-modo=visitante] .qteam li{cursor:default}
+.caixa{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+.caixa h2{font:800 26px "Barlow Condensed",sans-serif;margin:0 0 6px}
+.caixa p{margin:0 0 12px;color:var(--mut)}
+.login{display:grid;gap:6px;max-width:360px}
+.login label{font-weight:600;margin-top:6px}
+.login input{font:16px Barlow,sans-serif;min-height:48px;border:1.5px solid var(--line);border-radius:10px;padding:0 14px;background:var(--bg);color:var(--ink)}
+.login button{background:var(--pitch);color:#fff;border:0;font-weight:700;min-height:48px;margin-top:8px}
+.erro{color:var(--warn);min-height:1.2em;margin:4px 0 0!important}
+.admins{list-style:none;margin:0 0 14px;padding:0}
+.admins li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.admins li:first-child{border-top:0}
+.admins small{color:var(--mut)}
