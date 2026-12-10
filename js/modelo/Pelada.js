@@ -1,16 +1,15 @@
 // Regra principal da pelada: times por ordem de chegada, quem perde sai,
 // e o time que perdeu é quebrado para completar o próximo quando faltar gente.
-// Também guarda o rateio do campo com todos que vieram.
+// Os pagamentos ficam à parte (Rateio), porque só admins podem vê-los.
 class Pelada {
   constructor({ regras = new Regras(), fila = new FilaDeEspera(), campo = [], proximoNumero = 1,
-    partidas = [], cronometro = null, rateio = new Rateio(), exemplo = false } = {}) {
+    partidas = [], cronometro = null, exemplo = false } = {}) {
     this.regras = regras;
     this.fila = fila;
     this.campo = campo; // campo[0] é quem está em campo há mais tempo; campo[1] é o desafiante
     this.proximoNumero = proximoNumero;
     this.partidas = partidas;
     this.cronometro = cronometro || new Cronometro(regras.segundos);
-    this.rateio = rateio;
     this.exemplo = exemplo;
   }
 
@@ -22,12 +21,12 @@ class Pelada {
     return this.fila.tamanho + this.campo.reduce((s, t) => s + t.tamanho, 0);
   }
 
-  // Quem chega entra na fila e na lista de pagamento.
+  // Quem chega entra na fila. Devolve os jogadores criados (para a lista de pagamento).
   adicionar(nomes) {
-    nomes.forEach(n => {
+    return nomes.map(n => {
       const jogador = new Jogador(n);
       this.fila.chegar(jogador);
-      this.rateio.incluir(jogador);
+      return jogador;
     });
   }
 
@@ -99,20 +98,11 @@ class Pelada {
     return null;
   }
 
-  // Muda o nome no jogo e na lista de pagamento.
   renomearJogador(id, nome) {
     this.localizar(id)?.jogador.renomear(nome);
-    this.rateio.renomear(id, nome);
   }
 
-  // Nome adicionado por engano: sai do jogo e da lista de pagamento.
-  apagarJogador(id) {
-    const jogador = this.removerJogador(id);
-    this.rateio.remover(id);
-    return jogador;
-  }
-
-  // "Foi embora": sai do jogo, mas continua na lista de pagamento.
+  // Tira do jogo ("foi embora"). A lista de pagamento é cuidada à parte.
   removerJogador(id) {
     return this.fila.remover(id) || this.campo.map(t => t.remover(id)).find(Boolean) || null;
   }
@@ -146,15 +136,8 @@ class Pelada {
     return {
       size: this.regras.tamanho, dur: this.regras.minutos, draw: this.regras.empate, limit: this.regras.limiteVitorias,
       queue: this.fila, field: this.campo, next: this.proximoNumero, games: this.partidas,
-      clock: this.cronometro, pay: this.rateio, sample: this.exemplo
+      clock: this.cronometro, sample: this.exemplo
     };
-  }
-
-  // Dados salvos antes da lista de pagamento: monta a lista com quem está no jogo.
-  static rateioSalvo(d) {
-    if (d.pay) return Rateio.deJSON(d.pay);
-    const pessoas = [...(d.field || []).flatMap(t => t.players || []), ...(d.queue || [])];
-    return new Rateio(1, pessoas.map(Participante.deJSON));
   }
 
   static deJSON(d) {
@@ -165,7 +148,6 @@ class Pelada {
       proximoNumero: d.next || 1,
       partidas: (d.games || []).map(Partida.deJSON),
       cronometro: Cronometro.deJSON(d.clock),
-      rateio: Pelada.rateioSalvo(d),
       exemplo: !!d.sample
     });
   }

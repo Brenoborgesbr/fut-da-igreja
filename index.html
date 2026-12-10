@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pelada do Segue-me</title>
-<meta name="claude:search" content="Gerenciador de pelada de futebol, feito em classes JavaScript, por ordem de chegada. Adicione nomes a qualquer momento, forme times de cinco automaticamente, use o cronômetro, registre vitória ou empate, resolva empates no par ou ímpar e veja a fila dos próximos times. Uma página de pagamentos divide o valor do campo por hora entre todos e confirma quem pagou. Todos acompanham ao vivo e só admins, com login, alteram. Visual de campo de futebol verde com lista de times, parecido com um app de rachão ou fila de futebol society.">
+<meta name="claude:search" content="Gerenciador de pelada de futebol, feito em classes JavaScript, por ordem de chegada. Adicione nomes a qualquer momento, forme times de cinco automaticamente, use o cronômetro, registre vitória ou empate, resolva empates no par ou ímpar e veja a fila dos próximos times. Uma página de pagamentos divide o valor do campo por hora entre todos e confirma quem pagou. Todos acompanham ao vivo, adicionam nomes e registram vencedores; só admins, com login, veem os pagamentos e mudam as regras. Visual de campo de futebol verde com lista de times, parecido com um app de rachão ou fila de futebol society.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/estilo.css">
@@ -15,7 +15,7 @@
     <h1>Pelada do Segue-me</h1>
     <nav class="abas" aria-label="Páginas">
       <a href="#jogo" data-aba="jogo">Jogo</a>
-      <a href="#pagamentos" data-aba="pagamentos">Pagamentos</a>
+      <a href="#pagamentos" data-aba="pagamentos" class="so-admin">Pagamentos</a>
       <a href="#admin" data-aba="admin">Admin</a>
     </nav>
   </div>
@@ -27,7 +27,7 @@
   <section>
     <h2 class="sec">Todos da pelada <small id="pcount"></small></h2>
     <ol class="pagantes" id="pagantes"></ol>
-    <p class="hint-pag">Quem chega na página Jogo entra aqui. Quem vai embora continua na lista para pagar.</p>
+    <p class="hint-pag">Quem chega na página Jogo entra aqui. Quem é tirado do jogo continua na lista para pagar; só admins tiram daqui.</p>
     <div class="row"><button type="button" id="copy-pag">Copiar cobrança para o grupo</button></div>
   </section>
 </main>
@@ -50,7 +50,8 @@
     <ol class="hist" id="hist"></ol>
     <details id="cfg">
       <summary>Regras e ajustes</summary>
-      <div class="set">
+      <p class="hint-pag nao-admin">Só admins mudam as regras da partida.</p>
+      <div class="set so-admin">
         <label for="s-size">Jogadores por time</label>
         <select id="s-size"></select>
         <label for="s-dur">Tempo de jogo</label>
@@ -62,7 +63,7 @@
       </div>
       <div class="row">
         <button type="button" id="copy">Copiar times</button>
-        <button type="button" id="reset" class="danger">Nova pelada</button>
+        <button type="button" id="reset" class="danger so-admin">Nova pelada</button>
       </div>
     </details>
   </section>
@@ -88,6 +89,7 @@
 <script src="js/servicos/Armazenamento.js" defer></script>
 <script src="js/servicos/BancoDeDados.js" defer></script>
 <script src="js/servicos/Autenticacao.js" defer></script>
+<script src="js/servicos/PagamentosBanco.js" defer></script>
 <script src="js/modelo/Jogador.js" defer></script>
 <script src="js/modelo/Time.js" defer></script>
 <script src="js/modelo/FilaDeEspera.js" defer></script>

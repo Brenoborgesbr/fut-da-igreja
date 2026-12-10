@@ -1,9 +1,16 @@
-// Página de pagamentos: valor do campo, horas, valor por pessoa e a lista de todos que vieram.
+// Página de pagamentos (só admin): valor do campo, horas, valor por pessoa e a lista de todos que vieram.
 class PagamentosView {
   constructor(resumo, lista, contador) {
     this.resumo = resumo;
     this.lista = lista;
     this.contador = contador;
+  }
+
+  // Para quem não é admin: nada de valores na página.
+  limpar() {
+    this.resumo.innerHTML = '';
+    this.lista.innerHTML = '';
+    this.contador.textContent = '';
   }
 
   render(rateio) {
@@ -19,7 +26,7 @@ class PagamentosView {
     const pct = r.quantidade ? Math.round((pagos / r.quantidade) * 100) : 0;
     const conta = r.quantidade
       ? `${reais(r.total)} ÷ ${plural(r.quantidade, 'pessoa', 'pessoas')}, arredondado para cima`
-      : 'Adicione os nomes na página Jogo para dividir o valor.';
+      : 'Quem for adicionado na página Jogo entra aqui.';
     const sobra = r.sobra > 0 ? `<span>Sobra do arredondamento: ${reais(r.sobra)}</span>` : '';
     this.resumo.innerHTML = `
       <div class="valor">
@@ -63,7 +70,8 @@ class PagamentosView {
     this.lista.innerHTML = r.participantes.map((p, i) => `
       <li class="${p.pago ? 'pago' : ''}">
         <span class="pos">${i + 1}</span>
-        <span class="nm">${escapar(p.nome)}<small>${this.situacao(p, r)}</small></span>
+        <span class="nm">${escapar(p.nome)}<small>${this.situacao(p, r)} ·
+          <button type="button" class="link" data-acao="tirar-pagante" data-valor="${escapar(p.id)}">tirar da lista</button></small></span>
         ${p.pago
           ? `<button type="button" class="desfazer-pag" data-acao="pagar" data-valor="${escapar(p.id)}" aria-label="Desfazer pagamento de ${escapar(p.nome)}">Pago · desfazer</button>`
           : `<button type="button" class="confirmar" data-acao="pagar" data-valor="${escapar(p.id)}">Confirmar pagamento</button>`}

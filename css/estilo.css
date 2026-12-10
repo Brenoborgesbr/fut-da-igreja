@@ -122,9 +122,9 @@ main.pag{grid-template-columns:minmax(0,1fr);max-width:760px}
 @media(prefers-reduced-motion:reduce){.barra i{transition:none}}
 .modo{position:relative;z-index:1;max-width:1100px;margin:-6px auto 12px;font-size:14px;color:#d6ecdd}
 .modo a{color:#fff;font-weight:600}
-body[data-modo=visitante] [data-acao]:not(.hora),body[data-modo=visitante] #addf,body[data-modo=visitante] .hint,body[data-modo=visitante] #cfg .set,body[data-modo=visitante] #reset{display:none!important}
-body[data-modo=visitante] .hora{pointer-events:none}
-body[data-modo=visitante] .team li,body[data-modo=visitante] .qteam li{cursor:default}
+body[data-modo=offline] [data-acao]:not(.hora),body[data-modo=offline] #addf,body[data-modo=offline] .hint,body[data-modo=offline] #cfg .set,body[data-modo=offline] #reset{display:none!important}
+body[data-modo=offline] .hora{pointer-events:none}
+body[data-modo=offline] .team li,body[data-modo=offline] .qteam li{cursor:default}
 .caixa{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
 .caixa h2{font:800 26px "Barlow Condensed",sans-serif;margin:0 0 6px}
 .caixa p{margin:0 0 12px;color:var(--mut)}
@@ -137,3 +137,7 @@ body[data-modo=visitante] .team li,body[data-modo=visitante] .qteam li{cursor:de
 .admins li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
 .admins li:first-child{border-top:0}
 .admins small{color:var(--mut)}
+.link{min-height:0;padding:2px 0;border:0;background:none;color:var(--warn);font-size:14px;text-decoration:underline}
+.pagantes .nm small{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px}
+body:not([data-modo=admin]) .so-admin{display:none!important}
+body[data-modo=admin] .nao-admin{display:none}
