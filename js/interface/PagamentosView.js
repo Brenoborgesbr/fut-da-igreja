@@ -70,11 +70,11 @@ class PagamentosView {
     this.lista.innerHTML = r.participantes.map((p, i) => `
       <li class="${p.pago ? 'pago' : ''}">
         <span class="pos">${i + 1}</span>
-        <span class="nm">${escapar(p.nome)}<small>${this.situacao(p, r)} ·
+        <span class="nm">${escapar(p.nome)}<small>${this.situacao(p, r)}</small><small>
           <button type="button" class="link" data-acao="tirar-pagante" data-valor="${escapar(p.id)}">tirar da lista</button></small></span>
         ${p.pago
-          ? `<button type="button" class="desfazer-pag" data-acao="pagar" data-valor="${escapar(p.id)}" aria-label="Desfazer pagamento de ${escapar(p.nome)}">Pago · desfazer</button>`
-          : `<button type="button" class="confirmar" data-acao="pagar" data-valor="${escapar(p.id)}">Confirmar pagamento</button>`}
+          ? `<button type="button" class="desfazer-pag" data-acao="pagar" data-valor="${escapar(p.id)}" aria-label="Desfazer pagamento de ${escapar(p.nome)}">Desfazer</button>`
+          : `<button type="button" class="confirmar" data-acao="pagar" data-valor="${escapar(p.id)}" aria-label="Confirmar pagamento de ${escapar(p.nome)}">Confirmar</button>`}
       </li>`).join('');
   }
 }

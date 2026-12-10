@@ -254,7 +254,9 @@ class App {
   executar(acao, d, botao) {
     const p = this.pelada;
     switch (acao) {
-      case 'comecar': return this.alterar(() => p.preencherCampo());
+      case 'comecar':
+        if (!p.podeComecar()) return this.aviso.mostrar(`Faltam ${p.faltamParaComecar} nomes para começar`);
+        return this.alterar(() => p.preencherCampo());
       case 'completar': return this.alterar(() => p.completar(+d.valor));
       case 'resultado': return this.encerrar(d.valor === Partida.EMPATE ? Partida.EMPATE : +d.valor);
       case 'relogio': return this.alterar(() => p.cronometro.alternar(p.regras.segundos));
@@ -361,8 +363,9 @@ class App {
       this.salvar();
       if (this.podeJogar) this.agendarSalvar();
       try { navigator.vibrate?.([300, 150, 300]); } catch (e) { /* sem vibração */ }
+      return this.render();
     }
-    this.placar.atualizarRelogio(c);
+    this.placar.atualizarRelogio(c, this.pelada.regras.segundos);
   }
 
   salvar() {

@@ -3,23 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f6fb">
 <title>Pelada do Segue-me</title>
-<meta name="claude:search" content="Gerenciador de pelada de futebol, feito em classes JavaScript, por ordem de chegada. Adicione nomes a qualquer momento, forme times de cinco automaticamente, use o cronômetro, registre vitória ou empate, resolva empates no par ou ímpar e veja a fila dos próximos times. Uma página de pagamentos divide o valor do campo por hora entre todos e confirma quem pagou. Todos acompanham ao vivo, adicionam nomes e registram vencedores; só admins, com login, veem os pagamentos e mudam as regras. Visual de campo de futebol verde com lista de times, parecido com um app de rachão ou fila de futebol society.">
+<meta name="claude:search" content="Gerenciador de pelada de futebol, feito em classes JavaScript, por ordem de chegada. Adicione nomes a qualquer momento, forme times de cinco automaticamente, use o cronômetro, registre vitória ou empate, resolva empates no par ou ímpar e veja a fila dos próximos times. Uma página de pagamentos divide o valor do campo por hora entre todos e confirma quem pagou. Todos acompanham ao vivo, adicionam nomes e registram vencedores; só admins, com login, veem os pagamentos e mudam as regras. Visual limpo em fundo claro, com cronômetro em destaque e os dois times em cartões azuis, parecido com um app de rachão ou fila de futebol society.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
-<section class="pitch">
-  <div class="top">
-    <h1>Pelada do Segue-me</h1>
-    <nav class="abas" aria-label="Páginas">
-      <a href="#jogo" data-aba="jogo">Jogo</a>
-      <a href="#pagamentos" data-aba="pagamentos" class="so-admin">Pagamentos</a>
-      <a href="#admin" data-aba="admin">Admin</a>
-    </nav>
-  </div>
+<header class="topo">
+  <h1>Pelada do Segue-me</h1>
+  <nav class="abas" aria-label="Páginas">
+    <a href="#jogo" data-aba="jogo">Jogo</a>
+    <a href="#pagamentos" data-aba="pagamentos" class="so-admin">Pagamentos</a>
+    <a href="#admin" data-aba="admin">Admin</a>
+  </nav>
   <p class="modo" id="modo" role="status"></p>
+</header>
+<section class="palco">
   <div class="board" id="board" data-pagina="jogo"></div>
   <div class="resumo" id="resumo" data-pagina="pagamentos" hidden></div>
 </section>
@@ -34,12 +35,12 @@
 <main class="pag" data-pagina="admin" hidden>
   <section id="admin-area"></section>
 </main>
-<main data-pagina="jogo">
+<main class="jogo" data-pagina="jogo">
   <form class="add" id="addf">
     <input id="addn" autocomplete="off" placeholder="Nome de quem chegou" aria-label="Nome do jogador">
     <button type="submit">Chegou</button>
   </form>
-  <p class="hint">Pode colar a lista inteira do grupo: um nome por linha ou separados por vírgula.</p>
+  <p class="hint">Pode colar a lista do grupo: um nome por linha ou separados por vírgula.</p>
   <div id="note"></div>
   <section>
     <h2 class="sec">Fila de times <small id="qcount"></small></h2>
