@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pelada do Segue-me</title>
+<meta name="claude:search" content="Gerenciador de pelada de futebol, feito em classes JavaScript, por ordem de chegada. Adicione nomes a qualquer momento, forme times de cinco automaticamente, marque placar e cronômetro, registre quem venceu e veja a fila dos próximos times. Visual de campo de futebol verde com placar e lista de times, parecido com um app de rachão ou fila de futebol society.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<section class="pitch">
+  <div class="top">
+    <h1>Pelada do Segue-me</h1>
+    <button id="undo" type="button" aria-label="Desfazer última ação">Desfazer</button>
+  </div>
+  <div class="board" id="board"></div>
+</section>
+<main>
+  <form class="add" id="addf">
+    <input id="addn" autocomplete="off" placeholder="Nome de quem chegou" aria-label="Nome do jogador">
+    <button type="submit">Chegou</button>
+  </form>
+  <p class="hint">Pode colar a lista inteira do grupo: um nome por linha ou separados por vírgula.</p>
+  <div id="note"></div>
+  <section>
+    <h2 class="sec">Fila de times <small id="qcount"></small></h2>
+    <div id="queue"></div>
+  </section>
+  <section>
+    <h2 class="sec">Jogos <small id="gcount"></small></h2>
+    <ol class="hist" id="hist"></ol>
+    <details id="cfg">
+      <summary>Regras e ajustes</summary>
+      <div class="set">
+        <label for="s-size">Jogadores por time</label>
+        <select id="s-size"></select>
+        <label for="s-dur">Tempo de jogo</label>
+        <select id="s-dur"></select>
+        <label for="s-draw">No empate</label>
+        <select id="s-draw"><option value="both">Saem os dois</option><option value="old">Sai quem estava em campo</option></select>
+        <label for="s-lim">Vitórias seguidas</label>
+        <select id="s-lim"><option value="0">Sem limite</option><option value="2">Sai após 2</option><option value="3">Sai após 3</option></select>
+      </div>
+      <div class="row">
+        <button type="button" id="copy">Copiar times</button>
+        <button type="button" id="reset" class="danger">Nova pelada</button>
+      </div>
+    </details>
+  </section>
+</main>
+<dialog id="dlg">
+  <h2 id="dname"></h2>
+  <p id="dinfo"></p>
+  <div class="row" id="dact"></div>
+  <div class="row fechar"><button type="button" id="dclose">Fechar</button></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
