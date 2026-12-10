@@ -109,5 +109,12 @@ begin
 exception when duplicate_object then null;
 end $$;
 
--- 8. A pelada do Segue-me (começa vazia; o app mostra o exemplo até o admin começar).
+-- 8. Libera as tabelas para o app (projetos novos não liberam automaticamente).
+grant usage on schema public to anon, authenticated;
+grant select on public.peladas to anon, authenticated;
+grant insert, update on public.peladas to authenticated;
+grant select, delete on public.admins to authenticated;
+grant execute on function public.eh_admin() to anon, authenticated;
+
+-- 9. A pelada do Segue-me (começa vazia; o app mostra o exemplo até o admin começar).
 insert into public.peladas (id) values ('segue-me') on conflict (id) do nothing;

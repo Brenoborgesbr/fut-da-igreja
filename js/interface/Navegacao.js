@@ -1,7 +1,7 @@
-// Troca entre as páginas "Jogo" e "Pagamentos" pelo endereço (#jogo, #pagamentos).
+// Troca entre as páginas "Jogo", "Pagamentos" e "Admin" pelo endereço (#jogo, #pagamentos, #admin).
 // Cada elemento com data-pagina="..." só aparece na sua página.
 class Navegacao {
-  static PAGINAS = ['jogo', 'pagamentos'];
+  static PAGINAS = ['jogo', 'pagamentos', 'admin'];
 
   constructor() {
     this.areas = [...document.querySelectorAll('[data-pagina]')];
